@@ -4,6 +4,7 @@ import carpet.helpers.HopperCounter;
 import carpet.helpers.TickSpeed;
 import carpet.logging.AbstractHUDLogger;
 import carpet.logging.LoggerRegistry;
+import carpet.logging.chunkExpiringMap.ChunkExpiringMapLogger;
 import carpet.logging.lifetime.LifeTimeHUDLogger;
 import carpet.logging.logHelpers.AutoSaveLogHelper;
 import carpet.logging.logHelpers.PacketCounter;
@@ -104,6 +105,8 @@ public class HUDController
         doHudLogging(LoggerRegistry.__lifeTime, LifeTimeHUDLogger.NAME, LifeTimeHUDLogger.getInstance());
         doHudLogging(LoggerRegistry.__tickWarp, TickWarpHUDLogger.NAME, TickWarpHUDLogger.getInstance());
         doHudLogging(LoggerRegistry.__threadstone, ThreadstoneLogger.NAME, ThreadstoneLogger.getInstance());
+        if (LoggerRegistry.__chunkExpiringMap)
+            ChunkExpiringMapLogger.getInstance().updateHud();
 
         for (EntityPlayer player: player_huds.keySet())
         {

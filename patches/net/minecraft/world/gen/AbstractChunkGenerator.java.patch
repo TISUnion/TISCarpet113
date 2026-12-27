@@ -1,0 +1,16 @@
+--- a/net/minecraft/world/gen/AbstractChunkGenerator.java
++++ b/net/minecraft/world/gen/AbstractChunkGenerator.java
+@@ -163,6 +163,13 @@
+         return this.seed;
+     }
+ 
++    // TISCM chunkExpiringMap logger
++    @Nullable
++    public Long2ObjectMap<StructureStart> getStructureStartCache$TISCM(Structure<?> structure)
++    {
++        return this.structureStartCache.get(structure);
++    }
++
+     public Long2ObjectMap<StructureStart> getStructureReferenceToStartMap(Structure <? extends IFeatureConfig > structureIn)
+     {
+         return this.structureStartCache.computeIfAbsent(structureIn, (p_203225_0_) ->

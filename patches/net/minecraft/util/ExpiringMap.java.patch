@@ -1,0 +1,45 @@
+--- a/net/minecraft/util/ExpiringMap.java
++++ b/net/minecraft/util/ExpiringMap.java
+@@ -1,7 +1,9 @@
+ package net.minecraft.util;
+ 
++import carpet.logging.chunkExpiringMap.ChunkMapLookup;
+ import it.unimi.dsi.fastutil.longs.Long2LongLinkedOpenHashMap;
+ import it.unimi.dsi.fastutil.longs.Long2LongMap;
++import it.unimi.dsi.fastutil.longs.Long2LongMaps;
+ import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+ import it.unimi.dsi.fastutil.longs.Long2LongMap.Entry;
+ import it.unimi.dsi.fastutil.objects.ObjectIterator;
+@@ -42,6 +44,32 @@
+         }
+     }
+ 
++    // TISCM chunkExpiringMap logger
++    public ObjectIterator<Long2LongMap.Entry> getTimeIterator$TISCM()
++    {
++        return Long2LongMaps.fastIterator(this.times);
++    }
++
++    public int getTimeCount$TISCM()
++    {
++        return this.times.size();
++    }
++
++    public int getLifespan$TISCM()
++    {
++        return this.lifespan;
++    }
++
++    public T peek$TISCM(long key)
++    {
++        return ChunkMapLookup.peek(this.key, this.value, this.containsNullKey, key);
++    }
++
++    public boolean shouldExpire$TISCM(T element)
++    {
++        return this.shouldExpire(element);
++    }
++
+     protected boolean shouldExpire(T element)
+     {
+         return true;

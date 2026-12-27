@@ -1,6 +1,13 @@
 --- a/net/minecraft/world/gen/ChunkCacheNeighborNotification.java
 +++ b/net/minecraft/world/gen/ChunkCacheNeighborNotification.java
-@@ -85,4 +85,10 @@
+@@ -1,5 +1,6 @@
+ package net.minecraft.world.gen;
+ 
++import carpet.logging.chunkExpiringMap.ChunkMapLookup;
+ import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+ import java.util.Map;
+ import net.minecraft.util.math.ChunkPos;
+@@ -85,4 +86,16 @@
      {
          throw new RuntimeException("Not yet implemented");
      }
@@ -9,5 +16,11 @@
 +    public int getMask()
 +    {
 +        return this.mask;
++    }
++
++    // TISCM chunkExpiringMap logger
++    public boolean containsChunk$TISCM(long key)
++    {
++        return ChunkMapLookup.find(this.key, this.containsNullKey, key) >= 0;
 +    }
  }

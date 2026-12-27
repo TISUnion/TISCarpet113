@@ -25,3 +25,14 @@
              return p_212252_2_ ? this.scheduledChunkMap.computeIfAbsent(p_212252_1_.asLong(), (p_212539_2_) ->
              {
                  ChunkPrimer chunkprimer;
+@@ -139,4 +151,10 @@
+             }
+         }
+     }
++
++    // TISCM chunkExpiringMap logger
++    public ExpiringMap<FutureWrapper> getScheduledChunkMap$TISCM()
++    {
++        return (ExpiringMap<FutureWrapper>)this.scheduledChunkMap;
++    }
+ }

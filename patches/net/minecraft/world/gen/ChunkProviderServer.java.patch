@@ -282,7 +282,7 @@
                              ++i;
                          }
                      }
-@@ -360,6 +518,99 @@
+@@ -360,6 +518,105 @@
  
      public boolean chunkExists(int x, int z)
      {
@@ -380,5 +380,11 @@
 +    public Long2ObjectMap<Chunk> getLoadedChunks$TISCM()
 +    {
 +        return this.loadedChunks;
++    }
++
++    // TISCM chunkExpiringMap logger
++    public ProtoChunkScheduler getChunkScheduler$TISCM()
++    {
++        return this.chunkScheduler;
 +    }
  }
