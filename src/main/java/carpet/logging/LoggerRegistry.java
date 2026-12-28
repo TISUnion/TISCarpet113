@@ -2,6 +2,7 @@ package carpet.logging;
 
 import carpet.logging.chunkExpiringMap.ChunkExpiringMapLogger;
 import carpet.logging.commandblock.CommandBlockLogger;
+import carpet.logging.endGatewayGeneration.EndGatewayGenerationLogger;
 import carpet.logging.ghostPlayer.GhostPlayerLogger;
 import carpet.logging.instantfall.InstantFallLogger;
 import carpet.logging.itemNoClip.ItemNoClipLogger;
@@ -60,6 +61,7 @@ public class LoggerRegistry
     public static boolean __portalCache;
     public static boolean __zombieReinforce;
     public static boolean __chunkExpiringMap;
+    public static volatile boolean __endGatewayGeneration;
 
     public static void initLoggers()
     {
@@ -95,6 +97,7 @@ public class LoggerRegistry
         registerLogger(PortalCacheLogger.NAME, PortalCacheLogger.getInstance().createCarpetLogger());
         registerLogger(ZombieReinforceLogger.NAME, ZombieReinforceLogger.getInstance().createCarpetLogger());
         registerLogger(ChunkExpiringMapLogger.NAME, ChunkExpiringMapLogger.getInstance().createCarpetLogger());
+        registerLogger(EndGatewayGenerationLogger.NAME, EndGatewayGenerationLogger.getInstance().createCarpetLogger());
     }
 
     /**

@@ -1,0 +1,18 @@
+--- a/net/minecraft/world/gen/feature/EndGatewayFeature.java
++++ b/net/minecraft/world/gen/feature/EndGatewayFeature.java
+@@ -1,5 +1,6 @@
+ package net.minecraft.world.gen.feature;
+ 
++import carpet.logging.endGatewayGeneration.EndGatewayGenerationLogger;
+ import java.util.Random;
+ import net.minecraft.init.Blocks;
+ import net.minecraft.tileentity.TileEntity;
+@@ -55,6 +56,8 @@
+             }
+         }
+ 
++        // TISCM endGatewayGeneration logger
++        EndGatewayGenerationLogger.getInstance().onEndGatewayPlaced(worldIn.getWorld(), pos);
+         return true;
+     }
+ }
